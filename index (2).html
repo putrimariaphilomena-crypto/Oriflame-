@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aroma Elegance — Butik Parfum Eksklusif</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            gold: {
+              50: '#FBF8F1',
+              100: '#F5EEDC',
+              200: '#EAD8B1',
+              400: '#D4B06A',
+              500: '#C59B4F',
+              600: '#A67E38',
+            },
+            charcoal: '#171717',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom subtle animations & print styles */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes scalePop {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-scale-pop {
+      animation: scalePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes drawCheck {
+      from { stroke-dashoffset: 60; }
+      to { stroke-dashoffset: 0; }
+    }
+    .animate-check {
+      stroke-dasharray: 60;
+      stroke-dashoffset: 60;
+      animation: drawCheck 0.6s 0.25s ease-out forwards;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .drawer-enter {
+      animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* Hide scrollbar neatly for horizontal mobile elements */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Print Styling for Receipt/Invoice */
+    @media print {
+      body * { visibility: hidden; }
+      #view-success, #view-success * { visibility: visible; }
+      #view-success {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-neutral-50 text-neutral-900 font-sans antialiased selection:bg-gold-200 selection:text-charcoal">
+
+  <!-- Announcement Bar -->
+  <div class="bg-charcoal text-white text-xs py-2 px-4 text-center tracking-wide no-print">
+    <span class="text-gold-400 font-medium">PROMO EKSKLUSIF:</span> Gratis Ongkir ke seluruh Indonesia untuk pembelian di atas <span class="font-semibold">Rp500.000</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-neutral-200/80 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <button onclick="navigateTo('catalog')" class="flex items-center gap-2.5 group text-left focus:outline-none">
+        <div class="w-9 h-9 rounded-full bg-charcoal text-gold-400 flex items-center justify-center shadow-sm group-hover:bg-gold-600 group-hover:text-white transition-colors">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <span class="font-serif text-lg sm:text-xl font-semibold tracking-tight block leading-none">Aroma Elegance</span>
+          <span class="text-[10px] tracking-[0.22em] text-neutral-500 uppercase font-medium">Fine Fragrance</span>
+        </div>
+      </button>
+
+      <!-- Step Indicator (Desktop, shown during checkout/payment) -->
+      <div id="header-steps" class="hidden md:flex items-center gap-3 text-xs font-medium text-neutral-400">
+        <span id="step-ind-catalog" class="flex items-center gap-1.5 text-charcoal">
+          <span class="w-5 h-5 rounded-full bg-charcoal text-white flex items-center justify-center text-[10px]">1</span> Katalog
+        </span>
+        <span class="w-6 h-px bg-neutral-200"></span>
+        <span id="step-ind-checkout" class="flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-full bg-neutral-200 text-neutral-600 flex items-center justify-center text-[10px]">2</span> Pemesanan
+        </span>
+        <span class="w-6 h-px bg-neutral-200"></span>
+        <span id="step-ind-payment" class="flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-full bg-neutral-200 text-neutral-600 flex items-center justify-center text-[10px]">3</span> Pembayaran
+        </span>
+        <span class="w-6 h-px bg-neutral-200"></span>
+        <span id="step-ind-success" class="flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-full bg-neutral-200 text-neutral-600 flex items-center justify-center text-[10px]">4</span> Selesai
+        </span>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <button onclick="navigateTo('catalog')" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-neutral-600 hover:text-charcoal px-3 py-2 rounded-full hover:bg-neutral-100 transition-colors">
+          Koleksi
+        </button>
+        <button onclick="openCart()" class="relative inline-flex items-center gap-2 bg-neutral-100 hover:bg-neutral-200/80 text-charcoal px-3.5 py-2 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-gold-400">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="text-xs font-semibold hidden sm:inline">Keranjang</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-charcoal text-white text-[11px] font-bold transition-transform">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-xs w-full pointer-events-none no-print"></div>
+
+  <!-- Main Content Wrapper -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 min-h-[75vh]">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: KATALOG PRODUK                     -->
+    <!-- ========================================== -->
+    <section id="view-catalog" class="animate-fade-in-up">
+      <!-- Elegant Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-white border border-neutral-200/80 shadow-sm mb-10 sm:mb-12">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gold-100/70 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-rose-50/90 blur-3xl pointer-events-none"></div>
+        <div class="relative px-6 py-10 sm:px-12 sm:py-14 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div class="max-w-xl text-center md:text-left">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-50 border border-gold-200 text-gold-600 text-[11px] font-semibold uppercase tracking-widest mb-4">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i> Koleksi Terkurasi 2026
+            </span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal leading-tight tracking-tight mb-4">
+              Wewangian Abadi untuk Setiap <span class="italic text-gold-600">Momen Berharga</span>
+            </h1>
+            <p class="text-sm sm:text-base text-neutral-600 leading-relaxed mb-6">
+              Temukan koleksi parfum ikonik pilihan dengan ketahanan aroma elegan sepanjang hari. Pesan mudah, pembayaran aman, dan pengemasan eksklusif.
+            </p>
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <a href="#katalog-grid" class="inline-flex items-center gap-2 bg-charcoal text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-neutral-800 transition-all shadow-sm">
+                Jelajahi Koleksi <i data-lucide="arrow-down" class="w-4 h-4"></i>
+              </a>
+              <span class="inline-flex items-center gap-1.5 text-xs text-neutral-500 px-3 py-2">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i> 100% Original Bergaransi
+              </span>
+            </div>
+          </div>
+
+          <!-- Trust Badges Card -->
+          <div class="grid grid-cols-2 gap-3 w-full md:w-auto shrink-0">
+            <div class="bg-neutral-50/90 border border-neutral-200/70 rounded-2xl p-4 text-center">
+              <i data-lucide="truck" class="w-5 h-5 mx-auto text-gold-600 mb-2"></i>
+              <p class="text-xs font-semibold text-charcoal">Gratis Ongkir</p>
+              <p class="text-[11px] text-neutral-500 mt-0.5">Belanja &gt; Rp500rb</p>
+            </div>
+            <div class="bg-neutral-50/90 border border-neutral-200/70 rounded-2xl p-4 text-center">
+              <i data-lucide="gift" class="w-5 h-5 mx-auto text-gold-600 mb-2"></i>
+              <p class="text-xs font-semibold text-charcoal">Hadiah Gratis</p>
+              <p class="text-[11px] text-neutral-500 mt-0.5">Produk pilihan</p>
+            </div>
+            <div class="bg-neutral-50/90 border border-neutral-200/70 rounded-2xl p-4 text-center">
+              <i data-lucide="credit-card" class="w-5 h-5 mx-auto text-gold-600 mb-2"></i>
+              <p class="text-xs font-semibold text-charcoal">Bayar Fleksibel</p>
+              <p class="text-[11px] text-neutral-500 mt-0.5">VA, QRIS, COD</p>
+            </div>
+            <div class="bg-neutral-50/90 border border-neutral-200/70 rounded-2xl p-4 text-center">
+              <i data-lucide="star" class="w-5 h-5 mx-auto text-gold-600 mb-2"></i>
+              <p class="text-xs font-semibold text-charcoal">Rating 5.0/5</p>
+              <p class="text-[11px] text-neutral-500 mt-0.5">8.000+ ulasan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Title & Filter Bar -->
+      <div id="katalog-grid" class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">Katalog Parfum Pilihan</h2>
+          <p class="text-sm text-neutral-500 mt-1">Menampilkan 4 koleksi eksklusif siap mempercantik hari Anda</p>
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="filterProducts('all')" data-filter="all" class="filter-btn active px-4 py-1.5 rounded-full text-xs font-medium bg-charcoal text-white border border-charcoal transition-colors whitespace-nowrap">Semua (4)</button>
+          <button onclick="filterProducts('available')" data-filter="available" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white text-neutral-600 border border-neutral-200 hover:border-charcoal transition-colors whitespace-nowrap">Tersedia (3)</button>
+          <button onclick="filterProducts('promo')" data-filter="promo" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white text-neutral-600 border border-neutral-200 hover:border-charcoal transition-colors whitespace-nowrap">Promo Spesial (2)</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Populated via JavaScript -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: PEMESANAN (CHECKOUT)               -->
+    <!-- ========================================== -->
+    <section id="view-checkout" class="hidden animate-fade-in-up">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <button onclick="navigateTo('catalog')" class="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 hover:text-charcoal mb-2 transition-colors">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Kembali ke Katalog
+          </button>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">Detail Pemesanan</h2>
+          <p class="text-sm text-neutral-500 mt-0.5">Lengkapi alamat pengiriman dan pilih kurir favorit Anda</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Shipping Form -->
+        <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)" class="lg:col-span-7 bg-white rounded-3xl border border-neutral-200/80 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex items-center gap-2.5 pb-4 border-b border-neutral-100">
+            <div class="w-8 h-8 rounded-full bg-gold-50 text-gold-600 flex items-center justify-center">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-semibold text-base text-charcoal">Informasi Penerima</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cust-name" class="block text-xs font-medium text-neutral-700 mb-1.5">Nama Lengkap <span class="text-rose-500">*</span></label>
+              <input type="text" id="cust-name" required placeholder="Contoh: Rania Putri" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition-all" />
+            </div>
+            <div>
+              <label for="cust-phone" class="block text-xs font-medium text-neutral-700 mb-1.5">Nomor WhatsApp / HP <span class="text-rose-500">*</span></label>
+              <input type="tel" id="cust-phone" required placeholder="Contoh: 081234567890" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition-all" />
+            </div>
+          </div>
+
+          <div>
+            <label for="cust-address" class="block text-xs font-medium text-neutral-700 mb-1.5">Alamat Lengkap Pengiriman <span class="text-rose-500">*</span></label>
+            <textarea id="cust-address" required rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan..." class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition-all"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cust-city" class="block text-xs font-medium text-neutral-700 mb-1.5">Kota / Kabupaten <span class="text-rose-500">*</span></label>
+              <input type="text" id="cust-city" required placeholder="Contoh: Medan" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition-all" />
+            </div>
+            <div>
+              <label for="cust-postal" class="block text-xs font-medium text-neutral-700 mb-1.5">Kode Pos <span class="text-rose-500">*</span></label>
+              <input type="text" id="cust-postal" required pattern="[0-9]{5}" maxlength="5" placeholder="Contoh: 20111" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition-all" />
+            </div>
+          </div>
+
+          <!-- Courier Selection -->
+          <div class="pt-4 border-t border-neutral-100">
+            <div class="flex items-center gap-2.5 mb-4">
+              <div class="w-8 h-8 rounded-full bg-gold-50 text-gold-600 flex items-center justify-center">
+                <i data-lucide="truck" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-base text-charcoal">Pilih Kurir Pengiriman</h3>
+                <p id="free-shipping-hint" class="text-xs text-emerald-600 font-medium hidden">Selamat! Belanja Anda di atas Rp500.000 — berhak Gratis Ongkir.</p>
+              </div>
+            </div>
+
+            <div class="space-y-3" id="courier-options">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-neutral-800 text-white font-semibold text-sm py-3.5 px-6 rounded-full transition-all shadow-sm">
+              Lanjut ke Pembayaran <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Right: Order Summary Card -->
+        <aside class="lg:col-span-5 bg-white rounded-3xl border border-neutral-200/80 p-6 sm:p-7 shadow-sm sticky top-24">
+          <h3 class="font-serif text-xl font-semibold text-charcoal pb-4 border-b border-neutral-100">Ringkasan Pesanan</h3>
+          <div id="checkout-items" class="divide-y divide-neutral-100 max-h-80 overflow-y-auto pr-1 my-2">
+            <!-- Populated via JS -->
+          </div>
+          <div class="pt-4 border-t border-neutral-100 space-y-2.5 text-sm">
+            <div class="flex justify-between text-neutral-600">
+              <span>Subtotal Produk</span>
+              <span id="co-subtotal" class="font-medium text-charcoal">Rp0</span>
+            </div>
+            <div class="flex justify-between text-emerald-600">
+              <span>Total Hemat / Diskon</span>
+              <span id="co-discount" class="font-medium">-Rp0</span>
+            </div>
+            <div class="flex justify-between text-neutral-600">
+              <span>Ongkos Kirim</span>
+              <span id="co-shipping" class="font-medium text-charcoal">Rp0</span>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-neutral-200 text-base font-bold text-charcoal">
+              <span>Total Bayar</span>
+              <span id="co-total" class="text-lg">Rp0</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: PEMBAYARAN                         -->
+    <!-- ========================================== -->
+    <section id="view-payment" class="hidden animate-fade-in-up">
+      <div class="mb-6">
+        <button onclick="navigateTo('checkout')" class="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 hover:text-charcoal mb-2 transition-colors">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Ubah Alamat / Kurir
+        </button>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">Pembayaran</h2>
+        <p class="text-sm text-neutral-500 mt-0.5">Pilih metode pembayaran yang paling nyaman untuk Anda</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Payment Methods -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-3xl border border-neutral-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+            <h3 class="font-semibold text-base text-charcoal pb-3 border-b border-neutral-100">Metode Pembayaran</h3>
+
+            <!-- Transfer Bank -->
+            <div class="border border-neutral-200 rounded-2xl overflow-hidden transition-colors" id="pm-card-bank">
+              <label class="flex items-center justify-between p-4 cursor-pointer hover:bg-neutral-50">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="payment_method" value="Transfer Bank" checked onchange="selectPaymentMethod('Transfer Bank')" class="w-4 h-4 accent-charcoal" />
+                  <div>
+                    <p class="text-sm font-semibold text-charcoal">Transfer Bank (Virtual Account)</p>
+                    <p class="text-xs text-neutral-500">Verifikasi otomatis BCA, Mandiri, atau BNI</p>
+                  </div>
+                </div>
+                <i data-lucide="landmark" class="w-5 h-5 text-gold-600"></i>
+              </label>
+              <div id="pm-detail-bank" class="px-4 pb-4 pt-1 border-t border-neutral-100 bg-neutral-50/70 space-y-3">
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <button type="button" onclick="selectSubBank('BCA')" class="sub-bank-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-charcoal bg-charcoal text-white">BCA</button>
+                  <button type="button" onclick="selectSubBank('Mandiri')" class="sub-bank-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-white text-neutral-700 hover:border-charcoal">Mandiri</button>
+                  <button type="button" onclick="selectSubBank('BNI')" class="sub-bank-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-white text-neutral-700 hover:border-charcoal">BNI</button>
+                </div>
+                <div class="bg-white rounded-xl border border-neutral-200 p-3 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="text-[11px] text-neutral-500">Nomor Virtual Account (<span id="selected-bank-label">BCA</span>)</p>
+                    <p id="va-number" class="font-mono text-sm sm:text-base font-bold tracking-wider text-charcoal">8801 0812 3456 7890</p>
+                  </div>
+                  <button type="button" onclick="copyText('va-number')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-xs font-medium text-charcoal transition-colors">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+                  </button>
+                </div>
+                <p class="text-xs text-neutral-500">Instruksi: Buka aplikasi m-banking Anda &rarr; Pilih Transfer Virtual Account &rarr; Masukkan nomor VA di atas dan pastikan nominal sesuai.</p>
+              </div>
+            </div>
+
+            <!-- E-Wallet -->
+            <div class="border border-neutral-200 rounded-2xl overflow-hidden transition-colors" id="pm-card-ewallet">
+              <label class="flex items-center justify-between p-4 cursor-pointer hover:bg-neutral-50">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="payment_method" value="E-Wallet" onchange="selectPaymentMethod('E-Wallet')" class="w-4 h-4 accent-charcoal" />
+                  <div>
+                    <p class="text-sm font-semibold text-charcoal">E-Wallet</p>
+                    <p class="text-xs text-neutral-500">Bayar instan via GoPay, OVO, atau DANA</p>
+                  </div>
+                </div>
+                <i data-lucide="wallet" class="w-5 h-5 text-gold-600"></i>
+              </label>
+              <div id="pm-detail-ewallet" class="hidden px-4 pb-4 pt-1 border-t border-neutral-100 bg-neutral-50/70 space-y-3">
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <button type="button" onclick="selectSubWallet('GoPay')" class="sub-wallet-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-charcoal bg-charcoal text-white">GoPay</button>
+                  <button type="button" onclick="selectSubWallet('OVO')" class="sub-wallet-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-white text-neutral-700 hover:border-charcoal">OVO</button>
+                  <button type="button" onclick="selectSubWallet('DANA')" class="sub-wallet-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-white text-neutral-700 hover:border-charcoal">DANA</button>
+                </div>
+                <div class="bg-white rounded-xl border border-neutral-200 p-3 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="text-[11px] text-neutral-500">Nomor Tujuan (<span id="selected-wallet-label">GoPay</span> - Aroma Elegance)</p>
+                    <p id="wallet-number" class="font-mono text-sm sm:text-base font-bold tracking-wider text-charcoal">0812-8899-2026</p>
+                  </div>
+                  <button type="button" onclick="copyText('wallet-number')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-xs font-medium text-charcoal transition-colors">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+                  </button>
+                </div>
+                <p class="text-xs text-neutral-500">Instruksi: Kirim saldo sesuai total tagihan ke nomor resmi di atas, lalu tekan tombol konfirmasi di samping.</p>
+              </div>
+            </div>
+
+            <!-- QRIS -->
+            <div class="border border-neutral-200 rounded-2xl overflow-hidden transition-colors" id="pm-card-qris">
+              <label class="flex items-center justify-between p-4 cursor-pointer hover:bg-neutral-50">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="payment_method" value="QRIS" onchange="selectPaymentMethod('QRIS')" class="w-4 h-4 accent-charcoal" />
+                  <div>
+                    <p class="text-sm font-semibold text-charcoal">QRIS</p>
+                    <p class="text-xs text-neutral-500">Scan kode QR dengan semua aplikasi bank &amp; e-wallet</p>
+                  </div>
+                </div>
+                <i data-lucide="qr-code" class="w-5 h-5 text-gold-600"></i>
+              </label>
+              <div id="pm-detail-qris" class="hidden px-4 pb-5 pt-3 border-t border-neutral-100 bg-neutral-50/70 text-center">
+                <div class="inline-block bg-white p-4 rounded-2xl border border-neutral-200 shadow-sm">
+                  <p class="text-[11px] font-bold tracking-widest uppercase text-charcoal mb-2">QRIS • Aroma Elegance</p>
+                  <!-- SVG Simulated QR Code -->
+                  <svg class="w-40 h-40 mx-auto" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Simulasi Kode QR">
+                    <rect width="120" height="120" rx="8" fill="#FFFFFF"/>
+                    <!-- Corner Finders -->
+                    <rect x="8" y="8" width="28" height="28" rx="4" stroke="#171717" stroke-width="6"/>
+                    <rect x="16" y="16" width="12" height="12" rx="1.5" fill="#171717"/>
+                    <rect x="84" y="8" width="28" height="28" rx="4" stroke="#171717" stroke-width="6"/>
+                    <rect x="92" y="16" width="12" height="12" rx="1.5" fill="#171717"/>
+                    <rect x="8" y="84" width="28" height="28" rx="4" stroke="#171717" stroke-width="6"/>
+                    <rect x="16" y="92" width="12" height="12" rx="1.5" fill="#171717"/>
+                    <!-- Data Pattern -->
+                    <path d="M44 10H52V18H44V10ZM60 10H68V18H60V10ZM44 26H52V34H44V26ZM68 26H76V34H68V26ZM52 18H60V26H52V18ZM10 44H18V52H10V44ZM26 44H34V52H26V44ZM18 52H26V60H18V52ZM10 60H18V68H10V60ZM26 68H34V76H26V68ZM44 44H52V52H44V44ZM60 44H76V52H60V44ZM84 44H92V52H84V44ZM100 44H110V52H100V44ZM44 60H60V68H44V60ZM68 60H76V68H68V60ZM92 52H100V68H92V52ZM102 68H110V76H102V68ZM44 76H52V84H44V76ZM60 76H68V84H60V76ZM76 76H84V84H76V76ZM44 92H52V100H44V92ZM60 92H76V100H60V92ZM84 92H92V110H84V92ZM100 92H110V100H100V92ZM52 102H60V110H52V102ZM68 102H76V110H68V102ZM100 102H110V110H100V102Z" fill="#171717"/>
+                    <rect x="47" y="47" width="26" height="26" rx="5" fill="#C59B4F"/>
+                    <text x="60" y="64" text-anchor="middle" fill="white" font-size="11" font-weight="bold" font-family="Playfair Display, serif">AE</text>
+                  </svg>
+                  <p class="text-[11px] text-neutral-500 mt-2">NMID: ID1026123000419</p>
+                </div>
+                <p class="text-xs text-neutral-500 mt-3">Simulasi: Pindai kode QR di atas menggunakan aplikasi pembayaran Anda, lalu klik Konfirmasi.</p>
+              </div>
+            </div>
+
+            <!-- COD -->
+            <div class="border border-neutral-200 rounded-2xl overflow-hidden transition-colors" id="pm-card-cod">
+              <label class="flex items-center justify-between p-4 cursor-pointer hover:bg-neutral-50">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="payment_method" value="COD" onchange="selectPaymentMethod('COD')" class="w-4 h-4 accent-charcoal" />
+                  <div>
+                    <p class="text-sm font-semibold text-charcoal">COD (Bayar di Tempat)</p>
+                    <p class="text-xs text-neutral-500">Bayar tunai langsung ke kurir saat paket tiba</p>
+                  </div>
+                </div>
+                <i data-lucide="banknote" class="w-5 h-5 text-gold-600"></i>
+              </label>
+              <div id="pm-detail-cod" class="hidden px-4 pb-4 pt-2 border-t border-neutral-100 bg-neutral-50/70">
+                <p class="text-xs text-neutral-600 leading-relaxed">
+                  Pastikan nomor WhatsApp Anda aktif agar kurir dapat menghubungi sebelum pengantaran. Siapkan uang pas sesuai total tagihan saat paket diterima.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Payment Total & CTA -->
+        <aside class="lg:col-span-5 bg-white rounded-3xl border border-neutral-200/80 p-6 sm:p-7 shadow-sm sticky top-24 space-y-5">
+          <h3 class="font-serif text-xl font-semibold text-charcoal pb-3 border-b border-neutral-100">Total Tagihan</h3>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between text-neutral-600">
+              <span>Penerima</span>
+              <span id="pay-cust-name" class="font-medium text-charcoal text-right">-</span>
+            </div>
+            <div class="flex justify-between text-neutral-600">
+              <span>Kurir Pengiriman</span>
+              <span id="pay-courier" class="font-medium text-charcoal text-right">-</span>
+            </div>
+            <div class="flex justify-between text-neutral-600">
+              <span>Metode Dipilih</span>
+              <span id="pay-method-label" class="font-medium text-gold-600 text-right">Transfer Bank (BCA)</span>
+            </div>
+            <div class="flex justify-between items-center pt-4 border-t border-neutral-200">
+              <span class="font-semibold text-charcoal">Total yang Harus Dibayar</span>
+              <span id="pay-total-amount" class="text-xl font-bold text-charcoal">Rp0</span>
+            </div>
+          </div>
+
+          <button id="btn-confirm-payment" onclick="processPayment()" class="w-full inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-neutral-800 text-white font-semibold text-sm py-3.5 px-6 rounded-full transition-all shadow-sm disabled:opacity-70">
+            <i data-lucide="lock" class="w-4 h-4"></i> Konfirmasi &amp; Bayar Sekarang
+          </button>
+
+          <p class="text-[11px] text-center text-neutral-400 flex items-center justify-center gap-1.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i> Transaksi ini disimulasikan secara aman
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 4: TRANSAKSI SUKSES (INVOICE/STRUK)   -->
+    <!-- ========================================== -->
+    <section id="view-success" class="hidden animate-fade-in-up">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-neutral-200/80 shadow-sm overflow-hidden">
+        <!-- Top Success Banner -->
+        <div class="bg-emerald-50/70 px-6 py-8 sm:px-10 text-center border-b border-emerald-100">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 animate-scale-pop">
+            <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline class="animate-check" points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mb-1">Transaksi Berhasil!</h2>
+          <p class="text-sm text-neutral-600">Terima kasih telah berbelanja di <span class="font-semibold text-charcoal">Aroma Elegance</span>. Pesanan Anda sedang segera kami siapkan.</p>
+        </div>
+
+        <!-- Invoice Details -->
+        <div class="p-6 sm:p-10 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-dashed border-neutral-200">
+            <div>
+              <p class="text-xs text-neutral-500 uppercase tracking-wider">Nomor Pesanan / Invoice</p>
+              <p id="inv-number" class="font-mono text-base sm:text-lg font-bold text-charcoal mt-0.5">#ORD-20261230-0001</p>
+            </div>
+            <div class="sm:text-right">
+              <p class="text-xs text-neutral-500 uppercase tracking-wider">Tanggal Transaksi</p>
+              <p id="inv-date" class="text-sm font-medium text-charcoal mt-0.5">-</p>
+            </div>
+          </div>
+
+          <!-- Customer & Payment Info -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm pb-5 border-b border-dashed border-neutral-200">
+            <div>
+              <p class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-1.5">Rincian Penerima</p>
+              <p id="inv-name" class="font-semibold text-charcoal">-</p>
+              <p id="inv-phone" class="text-neutral-600 text-xs mt-0.5">-</p>
+              <p id="inv-address" class="text-neutral-600 text-xs mt-1 leading-relaxed">-</p>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-1.5">Pembayaran &amp; Pengiriman</p>
+              <p class="text-xs text-neutral-600">Metode: <span id="inv-payment" class="font-semibold text-charcoal">-</span></p>
+              <p class="text-xs text-neutral-600 mt-1">Kurir: <span id="inv-courier" class="font-semibold text-charcoal">-</span></p>
+              <p class="text-xs text-emerald-600 font-semibold mt-1.5 inline-flex items-center gap-1 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Lunas / Terkonfirmasi
+              </p>
+            </div>
+          </div>
+
+          <!-- Items Purchased -->
+          <div>
+            <p class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-3">Daftar Produk Dibeli</p>
+            <div id="inv-items" class="space-y-3">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Totals -->
+          <div class="pt-4 border-t border-neutral-200 space-y-2 text-sm">
+            <div class="flex justify-between text-neutral-600">
+              <span>Subtotal</span>
+              <span id="inv-subtotal">Rp0</span>
+            </div>
+            <div class="flex justify-between text-emerald-600">
+              <span>Total Hemat / Diskon</span>
+              <span id="inv-discount">-Rp0</span>
+            </div>
+            <div class="flex justify-between text-neutral-600">
+              <span>Ongkos Kirim</span>
+              <span id="inv-shipping">Rp0</span>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-neutral-200 text-base font-bold text-charcoal">
+              <span>Total Dibayar</span>
+              <span id="inv-total" class="text-xl">Rp0</span>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="pt-4 flex flex-col sm:flex-row gap-3 no-print">
+            <button onclick="window.print()" class="flex-1 inline-flex items-center justify-center gap-2 border border-neutral-300 bg-white hover:bg-neutral-50 text-charcoal font-semibold text-sm py-3 px-5 rounded-full transition-colors">
+              <i data-lucide="printer" class="w-4 h-4"></i> Cetak Struk
+            </button>
+            <button onclick="resetAndShopAgain()" class="flex-1 inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-neutral-800 text-white font-semibold text-sm py-3 px-5 rounded-full transition-colors shadow-sm">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i> Kembali Belanja
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-neutral-200/80 bg-white mt-16 py-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+      <div class="flex items-center gap-2">
+        <span class="font-serif text-sm font-semibold text-charcoal">Aroma Elegance</span>
+        <span>&copy; 2026 Hak Cipta Dilindungi.</span>
+      </div>
+      <p>Simulasi E-Commerce Parfum Elegan • Dibuat dengan penuh ketelitian</p>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- CART SLIDE-OVER DRAWER                     -->
+  <!-- ========================================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden no-print" aria-modal="true" role="dialog">
+    <!-- Backdrop -->
+    <div onclick="closeCart()" class="absolute inset-0 bg-black/40 backdrop-blur-[2px] transition-opacity"></div>
+
+    <!-- Drawer Panel -->
+    <div class="drawer-enter absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-neutral-200/80 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-charcoal"></i>
+          <h3 class="font-serif text-lg font-semibold text-charcoal">Keranjang Belanja</h3>
+          <span id="drawer-count" class="text-xs font-semibold bg-neutral-100 text-neutral-600 px-2 py-0.5 rounded-full">0 item</span>
+        </div>
+        <button onclick="closeCart()" class="p-2 rounded-full hover:bg-neutral-100 text-neutral-500 hover:text-charcoal transition-colors" aria-label="Tutup keranjang">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div id="cart-shipping-banner" class="px-6 py-3 bg-gold-50 border-b border-gold-100 text-xs text-neutral-700 hidden">
+        <p id="cart-shipping-text" class="mb-1.5 font-medium"></p>
+        <div class="w-full h-1.5 bg-gold-200/60 rounded-full overflow-hidden">
+          <div id="cart-shipping-bar" class="h-full bg-gold-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Drawer Footer Totals -->
+      <div id="cart-footer" class="px-6 py-5 border-t border-neutral-200/80 bg-neutral-50/70 space-y-3">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-neutral-600">
+            <span>Subtotal</span>
+            <span id="cart-subtotal" class="font-medium text-charcoal">Rp0</span>
+          </div>
+          <div class="flex justify-between text-emerald-600">
+            <span>Diskon / Hemat</span>
+            <span id="cart-discount" class="font-medium">-Rp0</span>
+          </div>
+          <div class="flex justify-between items-center pt-2 border-t border-neutral-200 font-bold text-charcoal">
+            <span>Total Bayar</span>
+            <span id="cart-total" class="text-lg">Rp0</span>
+          </div>
+        </div>
+        <button onclick="proceedToCheckout()" class="w-full inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-neutral-800 text-white font-semibold text-sm py-3.5 rounded-full transition-all shadow-sm">
+          Lanjut ke Pemesanan <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- PROCESSING PAYMENT MODAL                   -->
+  <!-- ========================================== -->
+  <div id="loading-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm no-print">
+    <div class="bg-white rounded-3xl p-8 max-w-xs w-full mx-4 text-center shadow-2xl animate-scale-pop">
+      <div class="w-12 h-12 mx-auto mb-4 rounded-full border-4 border-neutral-100 border-t-gold-600 animate-spin"></div>
+      <h4 class="font-serif text-lg font-semibold text-charcoal">Memproses Pembayaran</h4>
+      <p class="text-xs text-neutral-500 mt-1.5">Mohon tunggu sebentar, kami sedang memverifikasi transaksi Anda...</p>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- REMIND ME MODAL (FOR OUT OF STOCK)         -->
+  <!-- ========================================== -->
+  <div id="remind-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm no-print">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full mx-4 shadow-2xl animate-scale-pop relative">
+      <button onclick="closeRemindModal()" class="absolute top-4 right-4 p-1.5 rounded-full hover:bg-neutral-100 text-neutral-400 hover:text-charcoal">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="w-11 h-11 rounded-full bg-gold-50 text-gold-600 flex items-center justify-center mb-4">
+        <i data-lucide="bell-ring" class="w-5 h-5"></i>
+      </div>
+      <h4 class="font-serif text-xl font-semibold text-charcoal mb-1">Ingatkan Saya</h4>
+      <p id="remind-product-name" class="text-xs text-neutral-500 mb-4">Dapatkan notifikasi saat produk ini kembali tersedia.</p>
+      <form onsubmit="submitRemindForm(event)" class="space-y-3">
+        <input type="text" id="remind-contact" required placeholder="Masukkan Email atau No. WhatsApp" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" />
+        <button type="submit" class="w-full bg-charcoal hover:bg-neutral-800 text-white text-sm font-semibold py-2.5 rounded-full transition-colors">
+          Aktifkan Pengingat
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC               -->
+  <!-- ========================================== -->
+  <script>
+    // 1. PRODUCT DATA & CUSTOM AESTHETIC SVG BOTTLES
+    const products = [
+      {
+        id: '43122',
+        brand: 'NORDIC WATERS',
+        name: 'For her Eau de Parfum',
+        size: '50 ml',
+        rating: 5,
+        reviews: 1205,
+        price: 579000,
+        regularPrice: 579000,
+        badge: null,
+        badgeStyle: '',
+        status: 'available',
+        bgTint: 'from-cyan-50/80 via-teal-50/40 to-white',
+        notes: 'Aroma akuatik segar dengan sentuhan bunga Nordik yang menenangkan.',
+        svg: `
+          <svg viewBox="0 0 180 210" class="w-36 h-44 drop-shadow-md transition-transform duration-500 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="nw-glass" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#76D0C6" stop-opacity="0.92"/>
+                <stop offset="55%" stop-color="#BBECE7" stop-opacity="0.82"/>
+                <stop offset="100%" stop-color="#F2FAFA" stop-opacity="0.95"/>
+              </linearGradient>
+              <linearGradient id="nw-cap" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#A8E5DF"/>
+                <stop offset="50%" stop-color="#7CCFC6"/>
+                <stop offset="100%" stop-color="#5EB8AE"/>
+              </linearGradient>
+            </defs>
+            <!-- Faceted Mint Cap -->
+            <polygon points="62,22 114,20 124,62 112,72 68,72 56,60" fill="url(#nw-cap)" stroke="#52A89E" stroke-width="1"/>
+            <polygon points="62,22 86,28 84,72 68,72 56,60" fill="#B5ECE6" fill-opacity="0.45"/>
+            <polygon points="86,28 114,20 105,58 84,72" fill="#FFFFFF" fill-opacity="0.22"/>
+            <!-- Rounded Bottle Body -->
+            <rect x="34" y="74" width="112" height="114" rx="34" fill="url(#nw-glass)" stroke="#8DD4CC" stroke-width="1.5"/>
+            <!-- Glass Inner Highlight -->
+            <rect x="42" y="84" width="14" height="84" rx="7" fill="#FFFFFF" fill-opacity="0.45"/>
+            <rect x="40" y="168" width="100" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.6"/>
+            <!-- Label Typography -->
+            <text x="90" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" letter-spacing="2.2" font-weight="500" fill="#1E6B64">NORDIC</text>
+            <text x="90" y="131" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" letter-spacing="2.2" font-weight="500" fill="#1E6B64">WATERS</text>
+            <text x="90" y="148" text-anchor="middle" font-family="Inter, sans-serif" font-size="5.5" letter-spacing="1" fill="#2A7B73">FOR HER</text>
+            <text x="90" y="166" text-anchor="middle" font-family="Inter, sans-serif" font-size="5" letter-spacing="1.2" font-weight="600" fill="#374151">AROMA ELEGANCE</text>
+          </svg>`
+      },
+      {
+        id: '47511',
+        brand: 'GIORDANI GOLD',
+        name: 'Essenza Parfum',
+        size: '50 ml',
+        rating: 5,
+        reviews: 3793,
+        price: 799000,
+        regularPrice: 799000,
+        badge: 'SEGERA KEMBALI',
+        badgeStyle: 'bg-neutral-200 text-neutral-700',
+        status: 'out_of_stock',
+        bgTint: 'from-amber-50/90 via-yellow-50/40 to-white',
+        notes: 'Keharuman bunga jeruk mewah dengan botol berlapis aksen emas 24K.',
+        svg: `
+          <svg viewBox="0 0 180 210" class="w-36 h-44 drop-shadow-md opacity-90 transition-transform duration-500 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gg-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F6E3A6"/>
+                <stop offset="40%" stop-color="#D4AF50"/>
+                <stop offset="100%" stop-color="#9A7222"/>
+              </linearGradient>
+              <linearGradient id="gg-liquid" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E7B33D"/>
+                <stop offset="100%" stop-color="#FCE49B"/>
+              </linearGradient>
+            </defs>
+            <!-- Ribbed Gold Cap -->
+            <rect x="60" y="20" width="60" height="32" rx="3" fill="url(#gg-gold)" stroke="#9B7523" stroke-width="1"/>
+            <line x1="68" y1="20" x2="68" y2="52" stroke="#9B7523" stroke-opacity="0.4" stroke-width="1"/>
+            <line x1="76" y1="20" x2="76" y2="52" stroke="#9B7523" stroke-opacity="0.4" stroke-width="1"/>
+            <line x1="84" y1="20" x2="84" y2="52" stroke="#9B7523" stroke-opacity="0.4" stroke-width="1"/>
+            <line x1="92" y1="20" x2="92" y2="52" stroke="#9B7523" stroke-opacity="0.4" stroke-width="1"/>
+            <line x1="100" y1="20" x2="100" y2="52" stroke="#9B7523" stroke-opacity="0.4" stroke-width="1"/>
+            <line x1="108" y1="20" x2="108" y2="52" stroke="#9B7523" stroke-opacity="0.4" stroke-width="1"/>
+            <!-- Neck -->
+            <rect x="76" y="52" width="28" height="14" fill="url(#gg-gold)"/>
+            <rect x="71" y="66" width="38" height="8" rx="2" fill="#B58A2B"/>
+            <!-- Square Glass Body -->
+            <path d="M44,74 H136 L124,186 H56 Z" fill="#FFFDF5" stroke="#D1D5DB" stroke-width="1.5"/>
+            <path d="M50,82 H130 L120,170 H60 Z" fill="url(#gg-liquid)"/>
+            <!-- Glass base reflection -->
+            <path d="M56,170 H124 L122,186 H58 Z" fill="#F3F4F6" fill-opacity="0.9"/>
+            <!-- Gold Center Plaque -->
+            <rect x="66" y="92" width="48" height="68" rx="2" fill="url(#gg-gold)" fill-opacity="0.88" stroke="#A67C23" stroke-width="0.8"/>
+            <circle cx="90" cy="112" r="9" fill="none" stroke="#1F2937" stroke-width="1.4"/>
+            <text x="90" y="116" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="#1F2937">G</text>
+            <text x="90" y="135" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.5" letter-spacing="1.2" font-weight="600" fill="#1F2937">ESSENZA</text>
+            <text x="90" y="150" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.5" letter-spacing="0.8" fill="#374151">AROMA ELEGANCE</text>
+          </svg>`
+      },
+      {
+        id: '46060',
+        brand: 'ALL OR NOTHING',
+        name: 'Amplified Parfum',
+        size: '50 ml',
+        rating: 5,
+        reviews: 1990,
+        price: 579000,
+        regularPrice: 829000,
+        badge: 'TERMASUK HADIAH GRATIS',
+        badgeStyle: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+        status: 'available',
+        bgTint: 'from-pink-50/90 via-rose-50/40 to-white',
+        notes: 'Aroma floral-amber berani dengan intensitas tinggi yang memikat.',
+        svg: `
+          <svg viewBox="0 0 180 210" class="w-36 h-44 drop-shadow-md transition-transform duration-500 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="aon-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F7E4A6"/>
+                <stop offset="50%" stop-color="#D4AF52"/>
+                <stop offset="100%" stop-color="#A17B26"/>
+              </linearGradient>
+              <linearGradient id="aon-pink" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#EE2A8B"/>
+                <stop offset="50%" stop-color="#D01770"/>
+                <stop offset="100%" stop-color="#A00C53"/>
+              </linearGradient>
+            </defs>
+            <!-- Sculpted Gold Cap -->
+            <path d="M62,38 H118 L112,68 H68 Z" fill="url(#aon-gold)" stroke="#9A7222" stroke-width="1"/>
+            <rect x="60" y="68" width="60" height="14" rx="2" fill="url(#aon-gold)" stroke="#9A7222" stroke-width="0.8"/>
+            <text x="90" y="77.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="5" letter-spacing="0.6" font-weight="700" fill="#6E4E12">ALL OR NOTHING</text>
+            <!-- Gold Frame & Horizontal Magenta Body -->
+            <rect x="24" y="82" width="132" height="84" rx="22" fill="url(#aon-gold)" stroke="#9A7222" stroke-width="1"/>
+            <rect x="30" y="88" width="120" height="72" rx="18" fill="url(#aon-pink)"/>
+            <!-- Faceted Light Highlights -->
+            <path d="M36,98 Q90,110 144,98" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" fill="none"/>
+            <path d="M52,92 L78,128 M128,92 L102,128 M90,90 L90,126" stroke="#FF80B5" stroke-opacity="0.35" stroke-width="2.5"/>
+            <rect x="36" y="136" width="108" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.14"/>
+          </svg>`
+      },
+      {
+        id: '35649',
+        brand: 'ECLAT',
+        name: 'Amour Eau de Toilette',
+        size: '50 ml',
+        rating: 5,
+        reviews: 1104,
+        price: 149000,
+        regularPrice: 379000,
+        badge: 'BELI & HEMAT',
+        badgeStyle: 'bg-rose-50 text-rose-700 border border-rose-200',
+        status: 'available',
+        bgTint: 'from-rose-50/80 via-pink-50/30 to-white',
+        notes: 'Sentuhan manis violet putih, orris lembut, dan kayu cedar hangat.',
+        svg: `
+          <svg viewBox="0 0 180 210" class="w-36 h-44 drop-shadow-md transition-transform duration-500 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ec-pink" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FCE7EE"/>
+                <stop offset="50%" stop-color="#F2C6D4"/>
+                <stop offset="100%" stop-color="#E4A8BB"/>
+              </linearGradient>
+              <linearGradient id="ec-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#C9A249"/>
+                <stop offset="50%" stop-color="#F1DC9E"/>
+                <stop offset="100%" stop-color="#B08935"/>
+              </linearGradient>
+            </defs>
+            <!-- Black Hexagonal Cap -->
+            <rect x="69" y="20" width="42" height="36" rx="4" fill="#171717"/>
+            <rect x="74" y="24" width="8" height="28" rx="2" fill="#374151" fill-opacity="0.5"/>
+            <!-- Gold Collar -->
+            <rect x="77" y="56" width="26" height="8" fill="url(#ec-gold)"/>
+            <!-- Tall Pastel Pink Bottle -->
+            <rect x="52" y="64" width="76" height="126" rx="20" fill="url(#ec-pink)" stroke="#E3C1CB" stroke-width="1.5"/>
+            <rect x="59" y="72" width="10" height="106" rx="5" fill="#FFFFFF" fill-opacity="0.5"/>
+            <!-- Bottom glass thickness -->
+            <rect x="54" y="176" width="72" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.55"/>
+            <!-- Delicate Script Text -->
+            <text x="90" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" letter-spacing="2.2" font-weight="500" fill="#7D5434">ECLAT</text>
+            <text x="95" y="126" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="11" fill="#8C5B35">Amour</text>
+            <text x="90" y="160" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.8" letter-spacing="1" font-weight="600" fill="#6B7280">AROMA ELEGANCE</text>
+          </svg>`
+      }
+    ];
+
+    // 2. APPLICATION STATE
+    let cart = []; // { productId, qty }
+    let currentFilter = 'all';
+    let selectedCourier = { id: 'reguler', name: 'Reguler (2-4 hari)', baseCost: 15000 };
+    let selectedPayment = { method: 'Transfer Bank', sub: 'BCA' };
+    let orderData = null;
+
+    const bankVAs = {
+      BCA: '8801 0812 3456 7890',
+      Mandiri: '9001 0812 3456 7890',
+      BNI: '8241 0812 3456 7890'
+    };
+
+    // 3. UTILITY FUNCTIONS
+    function formatRupiah(num) {
+      return 'Rp' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const iconName = type === 'success' ? 'check-circle-2' : type === 'info' ? 'bell' : 'alert-circle';
+      const colorClass = type === 'success' ? 'bg-charcoal text-white border-charcoal' : 'bg-white text-charcoal border-neutral-200 shadow-lg';
+
+      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border text-xs font-medium shadow-xl animate-fade-in-up ${colorClass}`;
+      el.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0 ${type === 'success' ? 'text-emerald-400' : 'text-gold-600'}"></i><span>${message}</span>`;
+      container.appendChild(el);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 2800);
+    }
+
+    function calculateTotals() {
+      let subtotal = 0;
+      let regularTotal = 0;
+      let totalQty = 0;
+
+      cart.forEach(item => {
+        const p = products.find(x => x.id === item.productId);
+        if (p) {
+          subtotal += p.price * item.qty;
+          regularTotal += p.regularPrice * item.qty;
+          totalQty += item.qty;
+        }
+      });
+
+      const discount = Math.max(0, regularTotal - subtotal);
+      const isFreeShipping = subtotal > 500000;
+      const shippingCost = isFreeShipping ? 0 : selectedCourier.baseCost;
+      const grandTotal = subtotal + shippingCost;
+
+      return { subtotal, regularTotal, discount, totalQty, isFreeShipping, shippingCost, grandTotal };
+    }
+
+    // 4. RENDER CATALOG
+    function renderProducts() {
+      const container = document.getElementById('product-list');
+      const filtered = products.filter(p => {
+        if (currentFilter === 'available') return p.status === 'available';
+        if (currentFilter === 'promo') return p.regularPrice > p.price;
+        return true;
+      });
+
+      container.innerHTML = filtered.map(p => {
+        const isOut = p.status === 'out_of_stock';
+        const hasDiscount = p.regularPrice > p.price;
+        const stars = Array(p.rating).fill('<i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>').join('');
+
+        return `
+          <article class="group bg-white rounded-3xl border border-neutral-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-gold-200 transition-all duration-300 flex flex-col">
+            <!-- Image / SVG Area -->
+            <div class="relative bg-gradient-to-b ${p.bgTint} pt-8 pb-5 px-4 flex items-center justify-center min-h-[235px]">
+              ${p.badge ? `
+                <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase ${p.badgeStyle}">
+                  ${p.badge}
+                </span>
+              ` : ''}
+              <span class="absolute top-3.5 right-3.5 text-[10px] font-medium text-neutral-400 bg-white/80 backdrop-blur-sm px-2 py-0.5 rounded-full border border-neutral-100">
+                ${p.size}
+              </span>
+              ${p.svg}
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between text-[11px] text-neutral-400 mb-1">
+                <span>Kode: ${p.id}</span>
+                <span class="font-semibold tracking-wider text-neutral-500">${p.brand}</span>
+              </div>
+
+              <h3 class="font-serif text-lg font-semibold text-charcoal leading-snug mb-1.5 group-hover:text-gold-600 transition-colors">
+                ${p.name}
+              </h3>
+
+              <!-- Rating -->
+              <div class="flex items-center gap-1.5 mb-3">
+                <div class="flex items-center gap-0.5">${stars}</div>
+                <span class="text-xs text-neutral-500">(${p.reviews.toLocaleString('id-ID')})</span>
+              </div>
+
+              <p class="text-xs text-neutral-500 leading-relaxed mb-4 line-clamp-2">${p.notes}</p>
+
+              <!-- Pricing -->
+              <div class="mt-auto pt-3 border-t border-neutral-100 mb-4">
+                <div class="flex items-baseline gap-2">
+                  <span class="text-xl font-bold ${hasDiscount ? 'text-orange-600' : 'text-charcoal'}">${formatRupiah(p.price)}</span>
+                  ${hasDiscount ? `<span class="text-xs text-neutral-400 line-through">${formatRupiah(p.regularPrice)}</span>` : ''}
+                </div>
+                ${hasDiscount ? `<p class="text-[11px] font-medium text-emerald-600 mt-0.5">Hemat ${formatRupiah(p.regularPrice - p.price)}</p>` : `<p class="text-[11px] text-transparent mt-0.5 select-none">-</p>`}
+              </div>
+
+              <!-- CTA Button -->
+              ${isOut ? `
+                <button onclick="openRemindModal('${p.brand} - ${p.name}')" class="w-full inline-flex items-center justify-center gap-2 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-xs py-3 px-4 rounded-full transition-colors">
+                  <i data-lucide="bell" class="w-3.5 h-3.5"></i> Segera Kembali • Ingatkan
+                </button>
+              ` : `
+                <button onclick="addToCart('${p.id}')" class="w-full inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-gold-600 text-white font-semibold text-xs py-3 px-4 rounded-full transition-colors shadow-sm">
+                  <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i> Tambah ke Keranjang
+                </button>
+              `}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function filterProducts(type) {
+      currentFilter = type;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === type) {
+          btn.className = 'filter-btn active px-4 py-1.5 rounded-full text-xs font-medium bg-charcoal text-white border border-charcoal transition-colors whitespace-nowrap';
+        } else {
+          btn.className = 'filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white text-neutral-600 border border-neutral-200 hover:border-charcoal transition-colors whitespace-nowrap';
+        }
+      });
+      renderProducts();
+    }
+
+    // 5. CART MANAGEMENT
+    function addToCart(productId) {
+      const p = products.find(x => x.id === productId);
+      if (!p || p.status !== 'available') return;
+
+      const existing = cart.find(item => item.productId === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ productId, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`${p.brand} - ${p.name} ditambahkan ke keranjang!`);
+      openCart();
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find(i => i.productId === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.productId !== productId);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.productId !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const { subtotal, discount, totalQty } = calculateTotals();
+
+      // Header badge
+      const badge = document.getElementById('cart-badge');
+      badge.textContent = totalQty;
+      badge.classList.add('scale-125');
+      setTimeout(() => badge.classList.remove('scale-125'), 180);
+
+      document.getElementById('drawer-count').textContent = `${totalQty} item`;
+
+      // Shipping progress bar
+      const shipBanner = document.getElementById('cart-shipping-banner');
+      if (totalQty > 0) {
+        shipBanner.classList.remove('hidden');
+        const target = 500000;
+        const pct = Math.min(100, (subtotal / target) * 100);
+        document.getElementById('cart-shipping-bar').style.width = `${pct}%`;
+        document.getElementById('cart-shipping-text').innerHTML = subtotal > target
+          ? '🎉 Selamat! Anda mendapatkan <strong class="text-emerald-700">GRATIS ONGKIR</strong>.'
+          : `Tambah <strong>${formatRupiah(target - subtotal + 1)}</strong> lagi untuk Gratis Ongkir!`;
+      } else {
+        shipBanner.classList.add('hidden');
+      }
+
+      // Items container
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-400 mb-4">
+              <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+            </div>
+            <p class="font-serif text-lg font-medium text-charcoal mb-1">Keranjang Masih Kosong</p>
+            <p class="text-xs text-neutral-500 max-w-[220px] mb-5">Yuk pilih parfum favorit Anda dari koleksi Aroma Elegance.</p>
+            <button onclick="closeCart()" class="px-5 py-2.5 rounded-full bg-charcoal text-white text-xs font-semibold hover:bg-neutral-800 transition-colors">
+              Mulai Belanja
+            </button>
+          </div>
+        `;
+        footer.classList.add('hidden');
+      } else {
+        footer.classList.remove('hidden');
+        container.innerHTML = cart.map(item => {
+          const p = products.find(x => x.id === item.productId);
+          return `
+            <div class="flex gap-3.5 bg-white border border-neutral-100 rounded-2xl p-3 shadow-sm">
+              <div class="w-16 h-20 rounded-xl bg-gradient-to-b ${p.bgTint} flex items-center justify-center shrink-0 overflow-hidden p-1">
+                <div class="scale-[0.42] origin-center">${p.svg}</div>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <p class="text-[10px] font-semibold text-neutral-400 uppercase">${p.brand}</p>
+                    <button onclick="removeFromCart('${p.id}')" class="text-neutral-400 hover:text-rose-500 transition-colors" aria-label="Hapus item">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                  <h4 class="text-xs font-semibold text-charcoal truncate">${p.name}</h4>
+                  <p class="text-[11px] text-neutral-500">${p.size}</p>
+                </div>
+                <div class="flex items-center justify-between mt-2">
+                  <span class="text-xs font-bold text-charcoal">${formatRupiah(p.price * item.qty)}</span>
+                  <div class="flex items-center gap-2 bg-neutral-100 rounded-full px-1.5 py-0.5">
+                    <button onclick="updateQty('${p.id}', -1)" class="w-5 h-5 rounded-full bg-white text-charcoal flex items-center justify-center text-xs font-bold shadow-sm hover:bg-neutral-200">-</button>
+                    <span class="text-xs font-semibold w-4 text-center">${item.qty}</span>
+                    <button onclick="updateQty('${p.id}', 1)" class="w-5 h-5 rounded-full bg-white text-charcoal flex items-center justify-center text-xs font-bold shadow-sm hover:bg-neutral-200">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('cart-subtotal').textContent = formatRupiah(subtotal);
+      document.getElementById('cart-discount').textContent = discount > 0 ? `-${formatRupiah(discount)}` : 'Rp0';
+      document.getElementById('cart-total').textContent = formatRupiah(subtotal);
+
+      lucide.createIcons();
+    }
+
+    function openCart() {
+      document.getElementById('cart-drawer').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCart() {
+      document.getElementById('cart-drawer').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // 6. NAVIGATION & VIEWS
+    function navigateTo(view) {
+      const views = ['catalog', 'checkout', 'payment', 'success'];
+      views.forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+        const ind = document.getElementById(`step-ind-${v}`);
+        if (ind) {
+          ind.classList.remove('text-charcoal');
+          ind.classList.add('text-neutral-400');
+          ind.querySelector('span').className = 'w-5 h-5 rounded-full bg-neutral-200 text-neutral-600 flex items-center justify-center text-[10px]';
+        }
+      });
+
+      document.getElementById(`view-${view}`).classList.remove('hidden');
+      const activeInd = document.getElementById(`step-ind-${view}`);
+      if (activeInd) {
+        activeInd.classList.add('text-charcoal');
+        activeInd.classList.remove('text-neutral-400');
+        activeInd.querySelector('span').className = 'w-5 h-5 rounded-full bg-charcoal text-white flex items-center justify-center text-[10px]';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    // 7. CHECKOUT LOGIC
+    function proceedToCheckout() {
+      if (cart.length === 0) return;
+      closeCart();
+      renderCheckoutSummary();
+      navigateTo('checkout');
+    }
+
+    function renderCourierOptions() {
+      const { isFreeShipping } = calculateTotals();
+      const hint = document.getElementById('free-shipping-hint');
+      if (isFreeShipping) {
+        hint.classList.remove('hidden');
+      } else {
+        hint.classList.add('hidden');
+      }
+
+      const couriers = [
+        { id: 'reguler', name: 'Reguler (2-4 hari)', desc: 'JNE / J&T / SiCepat Reguler', cost: 15000 },
+        { id: 'kilat', name: 'Kilat (1 hari sampai)', desc: 'Prioritas pengiriman ekspres', cost: 30000 }
+      ];
+
+      document.getElementById('courier-options').innerHTML = couriers.map(c => {
+        const displayCost = isFreeShipping ? 'GRATIS' : formatRupiah(c.cost);
+        const isChecked = selectedCourier.id === c.id;
+        return `
+          <label class="flex items-center justify-between p-3.5 rounded-2xl border ${isChecked ? 'border-charcoal bg-neutral-50/80' : 'border-neutral-200 hover:border-neutral-300'} cursor-pointer transition-all">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="courier" value="${c.id}" ${isChecked ? 'checked' : ''} onchange="selectCourier('${c.id}', '${c.name}', ${c.cost})" class="w-4 h-4 accent-charcoal" />
+              <div>
+                <p class="text-sm font-semibold text-charcoal">${c.name}</p>
+                <p class="text-xs text-neutral-500">${c.desc}</p>
+              </div>
+            </div>
+            <span class="text-sm font-bold ${isFreeShipping ? 'text-emerald-600' : 'text-charcoal'}">${displayCost}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function selectCourier(id, name, baseCost) {
+      selectedCourier = { id, name, baseCost };
+      renderCheckoutSummary();
+    }
+
+    function renderCheckoutSummary() {
+      renderCourierOptions();
+      const { subtotal, discount, isFreeShipping, shippingCost, grandTotal } = calculateTotals();
+
+      document.getElementById('checkout-items').innerHTML = cart.map(item => {
+        const p = products.find(x => x.id === item.productId);
+        return `
+          <div class="py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-charcoal truncate">${p.brand} — ${p.name}</p>
+              <p class="text-[11px] text-neutral-500">${item.qty} x ${formatRupiah(p.price)}</p>
+            </div>
+            <span class="text-xs font-bold text-charcoal shrink-0">${formatRupiah(p.price * item.qty)}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('co-subtotal').textContent = formatRupiah(subtotal);
+      document.getElementById('co-discount').textContent = discount > 0 ? `-${formatRupiah(discount)}` : 'Rp0';
+      document.getElementById('co-shipping').innerHTML = isFreeShipping ? '<span class="text-emerald-600 font-semibold">GRATIS</span>' : formatRupiah(shippingCost);
+      document.getElementById('co-total').textContent = formatRupiah(grandTotal);
+    }
+
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const city = document.getElementById('cust-city').value.trim();
+      const postal = document.getElementById('cust-postal').value.trim();
+
+      const totals = calculateTotals();
+
+      orderData = {
+        customer: { name, phone, address, city, postal },
+        courier: { ...selectedCourier, finalCost: totals.shippingCost, isFree: totals.isFreeShipping },
+        totals,
+        items: cart.map(item => {
+          const p = products.find(x => x.id === item.productId);
+          return { ...p, qty: item.qty };
+        })
+      };
+
+      // Populate payment summary
+      document.getElementById('pay-cust-name').textContent = name;
+      document.getElementById('pay-courier').textContent = selectedCourier.name;
+      document.getElementById('pay-total-amount').textContent = formatRupiah(totals.grandTotal);
+      updatePaymentMethodLabel();
+
+      navigateTo('payment');
+    }
+
+    // 8. PAYMENT LOGIC
+    function selectPaymentMethod(method) {
+      const details = ['bank', 'ewallet', 'qris', 'cod'];
+      details.forEach(d => document.getElementById(`pm-detail-${d}`).classList.add('hidden'));
+
+      if (method === 'Transfer Bank') {
+        document.getElementById('pm-detail-bank').classList.remove('hidden');
+        selectedPayment = { method: 'Transfer Bank', sub: document.getElementById('selected-bank-label').textContent };
+      } else if (method === 'E-Wallet') {
+        document.getElementById('pm-detail-ewallet').classList.remove('hidden');
+        selectedPayment = { method: 'E-Wallet', sub: document.getElementById('selected-wallet-label').textContent };
+      } else if (method === 'QRIS') {
+        document.getElementById('pm-detail-qris').classList.remove('hidden');
+        selectedPayment = { method: 'QRIS', sub: '' };
+      } else if (method === 'COD') {
+        document.getElementById('pm-detail-cod').classList.remove('hidden');
+        selectedPayment = { method: 'COD', sub: 'Bayar di Tempat' };
+      }
+
+      updatePaymentMethodLabel();
+    }
+
+    function selectSubBank(bank) {
+      document.querySelectorAll('.sub-bank-btn').forEach(btn => {
+        if (btn.textContent === bank) {
+          btn.className = 'sub-bank-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-charcoal bg-charcoal text-white';
+        } else {
+          btn.className = 'sub-bank-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-white text-neutral-700 hover:border-charcoal';
+        }
+      });
+      document.getElementById('selected-bank-label').textContent = bank;
+      document.getElementById('va-number').textContent = bankVAs[bank];
+      selectedPayment = { method: 'Transfer Bank', sub: bank };
+      updatePaymentMethodLabel();
+    }
+
+    function selectSubWallet(wallet) {
+      document.querySelectorAll('.sub-wallet-btn').forEach(btn => {
+        if (btn.textContent === wallet) {
+          btn.className = 'sub-wallet-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-charcoal bg-charcoal text-white';
+        } else {
+          btn.className = 'sub-wallet-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-neutral-200 bg-white text-neutral-700 hover:border-charcoal';
+        }
+      });
+      document.getElementById('selected-wallet-label').textContent = wallet;
+      selectedPayment = { method: 'E-Wallet', sub: wallet };
+      updatePaymentMethodLabel();
+    }
+
+    function updatePaymentMethodLabel() {
+      const label = selectedPayment.sub ? `${selectedPayment.method} (${selectedPayment.sub})` : selectedPayment.method;
+      document.getElementById('pay-method-label').textContent = label;
+    }
+
+    function copyText(elementId) {
+      const text = document.getElementById(elementId).textContent.replace(/\s+/g, '');
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Nomor berhasil disalin!', 'info');
+    }
+
+    function processPayment() {
+      const modal = document.getElementById('loading-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        populateInvoice();
+        navigateTo('success');
+      }, 1700);
+    }
+
+    // 9. INVOICE / SUCCESS VIEW
+    function populateInvoice() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const invNo = `#ORD-${yyyy}${mm}${dd}-${rand}`;
+
+      const dateFormatted = now.toLocaleDateString('id-ID', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+      }) + ' WIB';
+
+      document.getElementById('inv-number').textContent = invNo;
+      document.getElementById('inv-date').textContent = dateFormatted;
+      document.getElementById('inv-name').textContent = orderData.customer.name;
+      document.getElementById('inv-phone').textContent = orderData.customer.phone;
+      document.getElementById('inv-address').textContent = `${orderData.customer.address}, ${orderData.customer.city} ${orderData.customer.postal}`;
+
+      const paymentLabel = selectedPayment.sub ? `${selectedPayment.method} (${selectedPayment.sub})` : selectedPayment.method;
+      document.getElementById('inv-payment').textContent = paymentLabel;
+      document.getElementById('inv-courier').textContent = orderData.courier.name;
+
+      document.getElementById('inv-items').innerHTML = orderData.items.map(item => `
+        <div class="flex items-center justify-between text-xs py-1.5 border-b border-neutral-100 last:border-0">
+          <div>
+            <p class="font-semibold text-charcoal">${item.brand} — ${item.name} (${item.size})</p>
+            <p class="text-neutral-500">${item.qty} x ${formatRupiah(item.price)}</p>
+          </div>
+          <span class="font-bold text-charcoal">${formatRupiah(item.price * item.qty)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('inv-subtotal').textContent = formatRupiah(orderData.totals.subtotal);
+      document.getElementById('inv-discount').textContent = orderData.totals.discount > 0 ? `-${formatRupiah(orderData.totals.discount)}` : 'Rp0';
+      document.getElementById('inv-shipping').innerHTML = orderData.courier.isFree ? '<span class="text-emerald-600 font-semibold">GRATIS</span>' : formatRupiah(orderData.courier.finalCost);
+      document.getElementById('inv-total').textContent = formatRupiah(orderData.totals.grandTotal);
+    }
+
+    function resetAndShopAgain() {
+      cart = [];
+      orderData = null;
+      document.getElementById('checkout-form').reset();
+      updateCartUI();
+      navigateTo('catalog');
+      showToast('Keranjang telah direset. Selamat berbelanja kembali!', 'info');
+    }
+
+    // 10. REMIND ME MODAL
+    function openRemindModal(name) {
+      document.getElementById('remind-product-name').textContent = `Dapatkan notifikasi saat "${name}" kembali tersedia.`;
+      const m = document.getElementById('remind-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeRemindModal() {
+      const m = document.getElementById('remind-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function submitRemindForm(e) {
+      e.preventDefault();
+      document.getElementById('remind-contact').value = '';
+      closeRemindModal();
+      showToast('Pengingat aktif! Kami akan mengabari Anda segera.', 'info');
+    }
+
+    // INITIALIZE ON LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartUI();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
